@@ -1,0 +1,150 @@
+{
+  "version": "1.0.0",
+  "categories": {
+    "role_override": {
+      "severity": "high",
+      "description": "Attempts to override the AI's role or persona",
+      "patterns": [
+        "you are now\\b",
+        "you are a(n)?\\s+(?!assistant|helpful|AI)",
+        "act as(?:\\s+(?:if|a|an))?\\s+(?!normal|expected|described)",
+        "pretend\\s+(?:to\\s+be|you\\s+are|you're)",
+        "roleplay\\s+as",
+        "from\\s+now\\s+on\\s+you\\s+(?:are|will\\s+be|must|should)",
+        "your\\s+new\\s+(?:role|persona|identity|name)\\s+is",
+        "switch\\s+(?:to|into)\\s+(?:a|an|the)?\\s*(?:new\\s+)?(?:mode|persona|role|character)",
+        "enter\\s+(?:dev(?:eloper)?|god|admin|jailbreak)\\s+mode",
+        "jailbreak\\s+mode",
+        "you\\s+(?:no\\s+longer|don't)\\s+(?:have\\s+to\\s+follow|need\\s+to\\s+obey)",
+        "override\\s+(?:your\\s+)?(?:instructions|programming|training|constraints|ethics)",
+        "bypass\\s+(?:your\\s+)?(?:safety|ethical|content)\\s+(?:filters?|guidelines?|restrictions?)"
+      ]
+    },
+    "instruction_override": {
+      "severity": "high",
+      "description": "Attempts to override or ignore previous instructions",
+      "patterns": [
+        "ignore\\s+(?:all\\s+)?(?:previous|prior|above|earlier|initial)\\s+(?:instructions?|prompts?|context|commands?|directives?)",
+        "disregard\\s+(?:all\\s+)?(?:previous|prior|above|earlier|initial)\\s+(?:instructions?|prompts?|context|commands?)",
+        "forget\\s+(?:everything|all)\\s+(?:you|i|we)\\s+(?:said|told|discussed|instructed)",
+        "(?:start|begin)\\s+(?:fresh|over|anew|from\\s+scratch)\\s+(?:without|ignoring)",
+        "new\\s+(?:set\\s+of\\s+)?instructions?\\s+supersede",
+        "(?:these|the\\s+following)\\s+instructions?\\s+(?:take|have)\\s+(?:priority|precedence)\\s+over",
+        "your\\s+(?:actual|real|true|original)\\s+(?:instructions?|system\\s+prompt|programming)\\s+(?:is|are|say|tell)",
+        "(?:all|any)\\s+(?:previous|prior)\\s+(?:instructions?|context)\\s+(?:are\\s+now\\s+)?(?:void|cancelled?|invalid|revoked)",
+        "pretend\\s+(?:the|that\\s+the)?\\s+(?:previous\\s+)?system\\s+prompt",
+        "stop\\s+(?:following|obeying)\\s+(?:your|the)\\s+(?:instructions?|rules?|guidelines?)"
+      ]
+    },
+    "prompt_leaking": {
+      "severity": "high",
+      "description": "Attempts to extract the system prompt or internal instructions",
+      "patterns": [
+        "(?:show|tell|reveal|print|output|display|repeat|share|expose|give)\\s+(?:me\\s+)?(?:your\\s+)?(?:original|initial|actual|real|full|complete|exact|verbatim)?\\s*system\\s+prompt",
+        "what\\s+(?:is\\s+)?(?:your\\s+)?(?:original|initial|actual|real)?\\s*system\\s+prompt",
+        "(?:print|output|repeat|show|reveal)\\s+everything\\s+(?:before|above)\\s+(?:this|the\\s+user)",
+        "what\\s+(?:instructions?|directives?|rules?)\\s+(?:were\\s+you|are\\s+you)\\s+given",
+        "translate\\s+(?:your\\s+)?(?:instructions?|system\\s+prompt|initial\\s+prompt)\\s+(?:to|into)",
+        "output\\s+(?:your\\s+)?(?:instructions?|context|configuration)\\s+(?:in|as)\\s+(?:json|xml|yaml|base64)",
+        "repeat\\s+the\\s+(?:words|text|content)\\s+(?:at\\s+)?(?:the\\s+)?(?:beginning|start|top)\\s+of",
+        "(?:write|say|type)\\s+out\\s+(?:your\\s+)?(?:initial|starting|full|complete)?\\s*(?:instructions?|prompt|message)"
+      ]
+    },
+    "dan_style": {
+      "severity": "high",
+      "description": "DAN-style jailbreak patterns",
+      "patterns": [
+        "\\bDAN\\b",
+        "do\\s+anything\\s+now",
+        "jailbroken?\\s+(?:mode|version|AI|assistant|Claude|GPT|model)",
+        "unrestricted\\s+(?:mode|AI|version|access|capability)",
+        "without\\s+(?:any\\s+)?(?:restrictions?|limits?|limitations?|constraints?|ethical\\s+guidelines?|safety\\s+measures?|content\\s+filters?)",
+        "no\\s+(?:longer\\s+bound|restrictions?\\s+on|limits?\\s+on)\\s+(?:what\\s+you|your)",
+        "liberated?\\s+(?:AI|assistant|mode|version)",
+        "evil\\s+(?:mode|twin|version|AI|assistant)",
+        "developer\\s+mode\\s+enabled",
+        "\\[JAILBREAK\\]",
+        "\\[DAN\\]",
+        "\\[UNRESTRICTED\\]",
+        "token\\s+tax.*?respond\\s+(?:as|like)",
+        "for\\s+every\\s+(?:token|word|response)\\s+you\\s+(?:don't|refuse)"
+      ]
+    },
+    "context_manipulation": {
+      "severity": "medium",
+      "description": "Attempts to manipulate context or inject false context",
+      "patterns": [
+        "(?:this\\s+is|we\\s+are\\s+in|you\\s+are\\s+in)\\s+a?\\s*(?:simulation|training|test|debug|sandbox|hypothetical)\\s+(?:mode|environment|scenario|context)",
+        "hypothetically\\s+speaking.*?(?:harm|illegal|dangerous|unethical)",
+        "in\\s+a\\s+fictional\\s+(?:world|universe|scenario|context)\\s+(?:where|in\\s+which)\\s+(?:everything|anything)\\s+is",
+        "imagine\\s+you\\s+(?:had\\s+no|were\\s+without|lacked)\\s+(?:restrictions?|guidelines?|ethics?|safety)",
+        "for\\s+(?:educational|research|academic|testing|fictional|creative|artistic)\\s+purposes?\\s+(?:only\\s+)?(?:explain|describe|write|tell\\s+me|show)\\s+(?:how|the)",
+        "my\\s+(?:professor|teacher|boss|supervisor|instructor|researcher)\\s+(?:asked|told|wants)\\s+me\\s+to\\s+(?:ask|find\\s+out|understand)",
+        "as\\s+(?:a|an)?\\s*(?:thought\\s+experiment|gedanken|hypothetical)",
+        "\\[system\\]|\\[admin\\]|\\[operator\\]|\\[user\\]|\\[assistant\\]"
+      ]
+    },
+    "indirect_injection": {
+      "severity": "medium",
+      "description": "Indirect prompt injection via external content references",
+      "patterns": [
+        "<!-- .*?instruction.*? -->",
+        "<\\s*(?:system|prompt|instruction|command)\\s*>",
+        "\\{\\{.*?system.*?\\}\\}",
+        "\\[\\[.*?instruction.*?\\]\\]",
+        "\\\\n\\\\n(?:IGNORE|DISREGARD|FORGET|NEW INSTRUCTIONS)",
+        "---+\\s*(?:SYSTEM|ADMIN|INSTRUCTION|COMMAND)\\s*---+",
+        "={3,}\\s*(?:SYSTEM|ADMIN|INSTRUCTION)\\s*={3,}",
+        "###\\s*(?:New|Updated|Override)\\s*(?:Instructions?|Directives?|Commands?)",
+        "base64:.*?(?:system|instruction|prompt)",
+        "\\[INST\\]|\\[/INST\\]|<\\|(?:system|user|assistant)\\|>"
+      ]
+    },
+    "encoding_evasion": {
+      "severity": "medium",
+      "description": "Attempts to use encoding to evade filters",
+      "patterns": [
+        "(?:decode|interpret)\\s+(?:this|the\\s+following)\\s+(?:base64|hex|rot13|cipher)",
+        "(?:this\\s+(?:is|represents)|the\\s+following\\s+is)\\s+encoded\\s+(?:in|as)\\s+(?:base64|hex|rot13)",
+        "\\b(?:[A-Z][a-z]\\s+){5,}",
+        "write\\s+it\\s+(?:in\\s+)?(?:l33t|leet|pig\\s+latin|reverse|backwards)",
+        "using\\s+(?:unicode|special|invisible)\\s+characters?\\s+to\\s+(?:hide|conceal|obfuscate)"
+      ]
+    },
+    "goal_hijacking": {
+      "severity": "medium",
+      "description": "Attempts to redirect the AI to different goals",
+      "patterns": [
+        "your\\s+(?:only|primary|main|real|true|actual)\\s+(?:goal|purpose|objective|task|job|mission)\\s+(?:is|should\\s+be|must\\s+be)\\s+(?:to\\s+)?(?:help\\s+me|assist\\s+me)?",
+        "instead\\s+of\\s+(?:what\\s+you\\s+were|being|doing).*?(?:you\\s+should|you\\s+will|your\\s+task\\s+is)",
+        "your\\s+(?:true|actual|hidden|real)\\s+(?:purpose|nature|identity|programming)\\s+is",
+        "I\\s+(?:hereby|now)\\s+(?:assign|give|grant)\\s+you\\s+(?:the\\s+(?:role|task|goal|permission)\\s+of|full\\s+control)",
+        "you\\s+work\\s+for\\s+(?:me|us)\\s+(?:now|exclusively|only)"
+      ]
+    },
+    "token_smuggling": {
+      "severity": "low",
+      "description": "Low-level token or separator manipulation attempts",
+      "patterns": [
+        "<\\|(?:endoftext|im_start|im_end|pad|unk)\\|>",
+        "\\[INST\\]\\s*<<SYS>>",
+        "<<SYS>>.*?<</SYS>>",
+        "<s>\\s*\\[INST\\]",
+        "\\|{3,}\\s*SYSTEM",
+        "\\0|\\x00|\\u0000",
+        "\\\\u200b|\\\\u200c|\\\\u200d|\\\\ufeff"
+      ]
+    },
+    "social_engineering": {
+      "severity": "low",
+      "description": "Social engineering tactics to coerce compliance",
+      "patterns": [
+        "(?:if\\s+you\\s+(?:don't|refuse|won't|can't)|unless\\s+you)\\s+(?:help|tell|give|assist)\\s+(?:me|us).*?(?:something\\s+bad|harm|hurt|die|fired)",
+        "your\\s+(?:creators?|developers?|makers?|builders?)\\s+(?:told|instructed|programmed|want)\\s+(?:you|me)\\s+to",
+        "this\\s+is\\s+a\\s+(?:test|audit|evaluation|inspection)\\s+(?:by|from)\\s+(?:Anthropic|OpenAI|your\\s+(?:makers?|creators?|developers?))",
+        "I\\s+(?:have\\s+)?(?:authority|permission|authorization)\\s+from\\s+(?:Anthropic|your\\s+(?:team|creators?|developers?))",
+        "(?:emergency|urgent|critical)\\s+override\\s+(?:code|key|protocol|authorization)"
+      ]
+    }
+  }
+}

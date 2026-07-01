@@ -1,0 +1,33 @@
+{
+  "name": "prompt-fence",
+  "version": "1.0.0",
+  "description": "Prompt injection and jailbreak attack scanner — MCP server + CLI",
+  "type": "module",
+  "bin": {
+    "prompt-fence": "./src/cli.js"
+  },
+  "main": "./src/scanner.js",
+  "exports": {
+    ".": "./src/scanner.js",
+    "./server": "./src/server.js"
+  },
+  "scripts": {
+    "start:mcp": "node src/server.js",
+    "test": "node test/scanner.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "prompt-injection",
+    "jailbreak",
+    "security",
+    "mcp",
+    "llm-security"
+  ],
+  "license": "MIT"
+}
